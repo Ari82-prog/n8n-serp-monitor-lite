@@ -1,0 +1,87 @@
+{
+  "name": "SERPWATCH Lite \u2014 Daily Keyword Fetcher (Gussform)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SERPWATCH Lite ($0 Starter)\n\u00a9 2026 Gussform\n\nStarter 2-node daily keyword schedule + SERP fetch. Upgrade to SERPWATCH Pro for rank-delta math, AI recovery strategy, Slack alerts, and historical Sheets ledger.",
+        "height": 200,
+        "width": 480,
+        "color": 5
+      },
+      "id": "1a41dc54-c9d9-5b80-a88c-03b6f9c7d470",
+      "name": "Sticky Note \u2014 SERPWATCH Lite",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "5b29707e-9cb1-5552-ad94-e22739b40eef",
+      "name": "Daily 08:00 SERP Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Tracked_Keywords"
+        }
+      },
+      "id": "70bbac46-31f0-5e01-974b-0c7692bbade8",
+      "name": "Read Tracked Keywords Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 SERP Schedule": {
+      "main": [
+        [
+          {
+            "node": "Read Tracked Keywords Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "gussform-serpwatch-lite-v1"
+  },
+  "versionId": "c98e42aa-22f9-572b-aea9-c0b21a9ac455"
+}
